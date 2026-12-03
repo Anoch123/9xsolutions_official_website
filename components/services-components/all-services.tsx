@@ -2,6 +2,9 @@ import Link from "next/link";
 import { SERVICES } from "@/lib/constants/helper-constants";
 import { VISUALS, pickVisual } from "./ServiceVisuals";
 
+// Same shared content width as the rest of the site.
+const container = "mx-auto w-full max-w-8rem md:px-12 xl:px-28";
+
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
@@ -68,9 +71,9 @@ export default function AllServices({ benefits }: AllServicesProps) {
     <section
       id="all-services"
       aria-labelledby="all-services-heading"
-      className="w-full scroll-mt-24 overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 md:px-10 lg:px-14 lg:py-24 xl:px-20 2xl:px-24"
+      className="w-full scroll-mt-24 overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
-      <div className="w-full">
+      <div className={container}>
         {/* Heading */}
         <header className="w-full max-w-3xl">
           <p className="text-sm font-semibold tracking-wide text-[#d40000]">

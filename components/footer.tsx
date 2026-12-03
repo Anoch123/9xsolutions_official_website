@@ -113,16 +113,6 @@ export default function Footer() {
             </a>
           </div>
         </div>
-
-        {/* Giant wordmark — bottom half cropped by the card edge */}
-        <div
-          className="pointer-events-none relative -mb-[2.2vw] w-full select-none overflow-hidden px-4 md:-mb-[3vw]"
-          aria-hidden="true"
-        >
-          <p className="whitespace-nowrap bg-gradient-to-b from-white/30 to-white/0 bg-clip-text text-center text-[clamp(3rem,17vw,19rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-transparent">
-            {common_texts.Company_name}
-          </p>
-        </div>
       </div>
     </footer>
   );

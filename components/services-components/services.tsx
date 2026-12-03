@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { SERVICES } from "@/lib/constants/helper-constants";
 import { VISUALS, pickVisual } from "./ServiceVisuals";
@@ -6,6 +5,9 @@ import { VISUALS, pickVisual } from "./ServiceVisuals";
 /* ------------------------------------------------------------------ */
 /* Layout config                                                       */
 /* ------------------------------------------------------------------ */
+
+// Same shared content width as the rest of the site.
+const container = "mx-auto w-full max-w-8rem md:px-12 xl:px-28";
 
 const FEATURED_INDEX = 0;
 const FEATURED_SPAN = "lg:col-span-4";
@@ -20,10 +22,9 @@ export default function Services() {
   return (
     <section
       aria-labelledby="services-heading"
-      className="w-full overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 md:px-10 lg:px-14 lg:py-24 xl:px-20 2xl:px-24"
+      className="w-full overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
-      <div className="w-full">
-
+      <div className={`${container} relative`}>
         {/* Heading */}
         <header className="w-full max-w-3xl">
           <p className="text-sm font-semibold tracking-wide text-[#d40000]">
@@ -56,18 +57,13 @@ export default function Services() {
             const isMobileVisual = visualKey === "mobile";
 
             const tags = service.includes.slice(0, MAX_VISIBLE_ITEMS);
-            const extra = Math.max(
-              0,
-              service.includes.length - tags.length
-            );
+            const extra = Math.max(0, service.includes.length - tags.length);
 
             return (
               <li
                 key={service.label}
                 className={`flex min-w-0 ${
-                  featured
-                    ? `${FEATURED_SPAN} sm:col-span-2`
-                    : DEFAULT_SPAN
+                  featured ? `${FEATURED_SPAN} sm:col-span-2` : DEFAULT_SPAN
                 }`}
               >
                 <article
@@ -152,7 +148,6 @@ export default function Services() {
             className="group inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
           >
             View all services
-
             <svg
               aria-hidden="true"
               width="16"
@@ -171,7 +166,6 @@ export default function Services() {
             </svg>
           </Link>
         </div>
-
       </div>
     </section>
   );

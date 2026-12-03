@@ -11,8 +11,11 @@ import {
   talk_to_us_reasons,
 } from "@/lib/constants/helper-constants";
 import { pageSEO } from "@/lib/constants/helper-constants";
+import Link from "next/link";
 
 export const metadata = pageSEO["/talk-to-us"];
+
+const container = "mx-auto w-full max-w-8rem md:px-12 xl:px-28";
 
 function Glow() {
   return (
@@ -32,9 +35,9 @@ function Glow() {
 
 export default function TalkToUs() {
   return (
-    <main className="w-full bg-white">
+    <>
       {/* Hero */}
-      <header className="relative flex min-h-[72dvh] w-full flex-col justify-end overflow-hidden bg-[#0B1020]">
+      <header className="relative flex min-h-[60dvh] w-full flex-col justify-end overflow-hidden bg-[#0B1020]">
         <Navbar />
 
         <div className="absolute inset-0" aria-hidden="true">
@@ -56,37 +59,42 @@ export default function TalkToUs() {
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0B1020] to-transparent" />
         </div>
 
-        <div className="relative z-10 w-full px-6 pb-14 pt-40 md:px-12 md:pb-20 md:pt-36 xl:px-20">
-          <Eyebrow dark>Talk to us</Eyebrow>
+        <div className="relative z-10 w-full px-5 pb-14 pt-40 sm:px-8 md:pb-20 md:pt-36 lg:px-12">
+          <div className={container}>
+            <Eyebrow dark>Talk to us</Eyebrow>
 
-          <h1 className="mt-8 w-full text-[clamp(2.6rem,7.6vw,8.5rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white">
-            Tell us what you&apos;re building,
-            <br />
-            <span className="bg-gradient-to-r from-[#8FA0FF] via-white to-[#ff6b6b] bg-clip-text text-transparent">
-              we&apos;ll help you get there.
-            </span>
-          </h1>
-
-          <div className="mt-10 grid w-full items-end gap-8 md:mt-14 md:grid-cols-[1fr_auto] md:gap-16">
-            <p className="max-w-2xl text-[17px] leading-relaxed text-slate-300 md:text-[20px]">
-              Have a project, a problem, or just a question? Send us a message
-              and we will set up a short call to talk it through.
-            </p>
-            <a
-              href="#contact"
-              className="group inline-flex items-center gap-4 self-start rounded-full bg-[#ff0000] py-2 pl-8 pr-2 text-[16px] font-semibold text-white shadow-[0_10px_40px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_10px_50px_rgba(255,0,0,0.6)]"
-            >
-              Send a message
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:translate-y-0.5">
-                <Arrow className="rotate-90" />
+            <h1 className="mt-8 w-full text-[clamp(2rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white">
+              Tell us what you&apos;re building,
+              <br />
+              <span className="bg-gradient-to-r from-[#8FA0FF] via-white to-[#ff6b6b] bg-clip-text text-transparent">
+                we&apos;ll help you get there.
               </span>
-            </a>
+            </h1>
+
+            <div className="mt-6 grid w-full items-end gap-6 md:mt-8 md:grid-cols-[1fr_auto] md:gap-12">
+              <p className="max-w-xl text-[15px] leading-relaxed text-slate-300 md:text-[17px]">
+                Have a project, a problem, or just a question? Send us a message
+              and we will set up a short call to talk it through.
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  href="#contact"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#ff0000] py-1.5 pl-6 pr-1.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_8px_40px_rgba(255,0,0,0.6)]"
+                >
+                  Send a message
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:rotate-45">
+                    <ArrowUpRight />
+                  </span>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </header>
 
       {/* Form + what happens next */}
-      <section id="contact" className={`${sectionClass} scroll-mt-24`}>
+      <section className="bg-[#F6F7F9] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+        <div className={container}>
         <div className="grid gap-14 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Eyebrow>What happens next</Eyebrow>
@@ -120,6 +128,7 @@ export default function TalkToUs() {
 
           <ContactForm />
         </div>
+        </div>
       </section>
 
       {/* Direct contact: big navy card, same language as the footer */}
@@ -127,7 +136,7 @@ export default function TalkToUs() {
         <div className="relative overflow-hidden rounded-[32px] bg-[#0B1020] px-6 py-16 text-white md:rounded-[48px] md:px-12 md:py-24 xl:px-20">
           <Glow />
 
-          <div className="relative grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className={`${container} relative grid gap-12 lg:grid-cols-12 lg:gap-16`}>
             <div className="lg:col-span-5">
               <span className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 py-1.5 pl-3 pr-4 text-[13px] font-medium text-slate-300">
                 <span className="relative flex h-2 w-2">
@@ -187,7 +196,8 @@ export default function TalkToUs() {
       </section>
 
       {/* Why talk to us */}
-      <section className={sectionClass}>
+      <section className="bg-[#F6F7F9] px-5 py-10 sm:px-8 sm:py-10 lg:px-12">
+        <div className={container}>
         <Eyebrow>Why talk to us</Eyebrow>
         <h2 className={h2Class}>A conversation, not a sales pitch.</h2>
 
@@ -222,10 +232,12 @@ export default function TalkToUs() {
             </article>
           ))}
         </div>
+        </div>
       </section>
 
       {/* FAQ */}
-      <section className={`${sectionClass} !pt-0`}>
+      <section className="bg-[#F6F7F9] px-5 py-10 sm:px-8 sm:py-10 lg:px-12">
+        <div className={container}>
         <div className="grid gap-12 md:grid-cols-[1fr_1.5fr] md:gap-20">
           <div className="md:sticky md:top-28 md:self-start">
             <Eyebrow>Questions</Eyebrow>
@@ -256,9 +268,10 @@ export default function TalkToUs() {
             ))}
           </div>
         </div>
+        </div>
       </section>
 
       <Footer />
-    </main>
+    </>
   );
 }

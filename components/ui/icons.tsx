@@ -1,4 +1,5 @@
 import { panel, track } from "@/lib/constants/helper-constants";
+import { VisualProps } from "@/lib/types/helper.type";
 
 export function Chevron({ open, className = "" }: { open: boolean; className?: string }) {
   return (
@@ -474,3 +475,44 @@ export const socials = [
     ),
   },
 ];
+
+export function RoboticsVisual({ dark = false }: VisualProps) {
+  const stroke = dark ? "rgba(255,255,255,0.75)" : "#12141A";
+  const soft = dark ? "rgba(255,255,255,0.18)" : "rgba(18,20,26,0.14)";
+  const fill = dark ? "#1A1F3A" : "#FFFFFF";
+
+  return (
+    <svg
+      viewBox="0 0 320 220"
+      className="h-auto w-full max-w-[340px]"
+      fill="none"
+      role="img"
+      aria-label="Robotic arm connected to IoT sensors"
+    >
+      {/* base */}
+      <rect x="110" y="188" width="100" height="14" rx="7" fill={fill} stroke={stroke} strokeWidth="1.5" />
+      {/* arm */}
+      <path d="M160 188 V140 L220 96" stroke={stroke} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M160 188 V140 L220 96" stroke="#ff0000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.9" />
+      {/* joints */}
+      <circle cx="160" cy="140" r="10" fill={fill} stroke={stroke} strokeWidth="1.5" />
+      <circle cx="220" cy="96" r="8" fill={fill} stroke={stroke} strokeWidth="1.5" />
+      {/* gripper */}
+      <path d="M220 96 l22 -10 M220 96 l22 10" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+      {/* sensor nodes */}
+      {[
+        { x: 56, y: 58 },
+        { x: 70, y: 150 },
+        { x: 268, y: 160 },
+        { x: 262, y: 46 },
+      ].map((n, i) => (
+        <g key={i}>
+          <line x1={n.x} y1={n.y} x2="160" y2="140" stroke={soft} strokeWidth="1.5" strokeDasharray="4 4" />
+          <circle cx={n.x} cy={n.y} r="14" fill={fill} stroke={stroke} strokeWidth="1.5" />
+          <circle cx={n.x} cy={n.y} r="4" fill="#4F66FF" />
+          <circle cx={n.x} cy={n.y} r="22" stroke="#4F66FF" strokeOpacity="0.25" strokeWidth="1.5" />
+        </g>
+      ))}
+    </svg>
+  );
+}

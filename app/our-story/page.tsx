@@ -6,6 +6,8 @@ import { pageSEO } from "@/lib/constants/helper-constants";
 
 export const metadata = pageSEO["/our-story"];
 
+const container = "mx-auto w-full max-w-8rem md:px-12 xl:px-28";
+
 const h2Class =
   "mt-6 max-w-3xl text-[clamp(1.9rem,3.6vw,3.4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-900";
 const sectionClass = "w-full bg-white px-6 py-20 md:px-12 md:py-28 xl:px-20";
@@ -79,9 +81,9 @@ const approach = [
 
 export default function OurStory() {
   return (
-    <main className="w-full bg-white">
+    <>
       {/* Hero */}
-      <header className="relative flex min-h-[88dvh] w-full flex-col justify-end overflow-hidden bg-[#0B1020]">
+      <header className="relative flex min-h-[60dvh] w-full flex-col justify-end overflow-hidden bg-[#0B1020]">
         <Navbar />
 
         <div className="absolute inset-0" aria-hidden="true">
@@ -103,46 +105,49 @@ export default function OurStory() {
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0B1020] to-transparent" />
         </div>
 
-        <div className="relative z-10 w-full px-6 pb-14 pt-40 md:px-12 md:pb-20 md:pt-36 xl:px-20">
-          <Eyebrow dark>Our story</Eyebrow>
+        <div className="relative z-10 w-full px-5 pb-14 pt-40 sm:px-8 md:pb-20 md:pt-36 lg:px-12">
+          <div className={container}>
+            <Eyebrow dark>Our Story</Eyebrow>
 
-          <h1 className="mt-8 w-full text-[clamp(2.6rem,7.6vw,8.5rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white">
-            Built by engineers,
-            <br />
-            <span className="bg-gradient-to-r from-[#8FA0FF] via-white to-[#ff6b6b] bg-clip-text text-transparent">
-              driven by outcomes.
-            </span>
-          </h1>
+            <h1 className="mt-8 w-full text-[clamp(2rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white">
+              Built by engineers,
+              <br />
+              <span className="bg-gradient-to-r from-[#8FA0FF] via-white to-[#ff6b6b] bg-clip-text text-transparent">
+                driven by outcomes.
+              </span>
+            </h1>
 
-          <div className="mt-10 grid w-full items-end gap-8 md:mt-14 md:grid-cols-[1fr_auto] md:gap-16">
-            <p className="max-w-2xl text-[17px] leading-relaxed text-slate-300 md:text-[20px]">
-              We are a software company that grew from a simple idea: great
-              technology should make businesses run better. This is how we got
-              here, and what we believe in.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/talk-to-us"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#ff0000] px-8 py-4 text-[15px] font-semibold text-white shadow-[0_10px_30px_rgba(255,0,0,0.35)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_10px_40px_rgba(255,0,0,0.55)]"
-              >
-                Talk to us
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:rotate-45">
-                  <ArrowUpRight className="scale-125" />
-                </span>
-              </Link>
-              <a
-                href="#story"
-                className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-8 py-4 text-[15px] font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
-              >
-                Read our story
-              </a>
+            <div className="mt-6 grid w-full items-end gap-6 md:mt-8 md:grid-cols-[1fr_auto] md:gap-12">
+              <p className="max-w-xl text-[15px] leading-relaxed text-slate-300 md:text-[17px]">
+                We are a software company that grew from a simple idea: great
+                technology should make businesses run better. This is how we got
+                here, and what we believe in.
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  href="/talk-to-us"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#ff0000] py-1.5 pl-6 pr-1.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_8px_40px_rgba(255,0,0,0.6)]"
+                >
+                  Talk to us
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:rotate-45">
+                    <ArrowUpRight />
+                  </span>
+                </Link>
+                <a
+                  href="#story"
+                  className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-[14px] font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
+                >
+                  Read our story
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </header>
 
       {/* Where it started */}
-      <section id="story" className={`${sectionClass} scroll-mt-24`}>
+      <section className="bg-[#F6F7F9] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+        <div className={container}>
         <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-20">
           <div>
             <Eyebrow>Where it started</Eyebrow>
@@ -165,10 +170,12 @@ export default function OurStory() {
             </p>
           </div>
         </div>
+        </div>
       </section>
 
       {/* Mission and vision (dark band) */}
-      <section className="w-full bg-[#0B1020] px-6 py-20 md:px-12 md:py-28 xl:px-20">
+      <section className="bg-[#F6F7F9] px-5 py-10 sm:px-8 sm:py-10 lg:px-12">
+        <div className={container}>
         <div className="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-2">
           <div className="bg-[#0B1020] p-8 md:p-14">
             <Eyebrow dark>Our mission</Eyebrow>
@@ -185,10 +192,12 @@ export default function OurStory() {
             </p>
           </div>
         </div>
+        </div>
       </section>
 
       {/* Timeline */}
-      <section className={sectionClass}>
+      <section className="bg-[#F6F7F9] px-5 py-10 sm:px-8 sm:py-10 lg:px-12">
+        <div className={container}>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Eyebrow>Our journey</Eyebrow>
@@ -272,10 +281,12 @@ export default function OurStory() {
             );
           })}
         </ol>
+        </div>
       </section>
 
       {/* Values */}
-      <section className={`${sectionClass} !pt-0`}>
+      <section className="bg-[#F6F7F9] px-5 py-10 sm:px-8 sm:py-10 lg:px-12">
+        <div className={container}>
         <Eyebrow>What we believe</Eyebrow>
         <h2 className={h2Class}>The values behind our work.</h2>
 
@@ -298,10 +309,12 @@ export default function OurStory() {
             </article>
           ))}
         </div>
+        </div>
       </section>
 
       {/* How we work with clients */}
-      <section className={`${sectionClass} !pt-0`}>
+      <section className="bg-[#F6F7F9] px-5 py-10 sm:px-8 sm:py-10 lg:px-12">
+        <div className={container}>
         <div className="grid gap-12 md:grid-cols-[1fr_1.5fr] md:gap-20">
           <div className="md:sticky md:top-28 md:self-start">
             <Eyebrow>How we work with you</Eyebrow>
@@ -330,9 +343,10 @@ export default function OurStory() {
             ))}
           </ul>
         </div>
+        </div>
       </section>
 
       <Footer />
-    </main>
+    </>
   );
 }

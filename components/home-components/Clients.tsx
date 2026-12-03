@@ -5,6 +5,8 @@ import { Arrow, Eyebrow } from "../ui/icons";
 import { TESTIMONIALS } from "@/lib/constants/helper-constants";
 import { initials } from "@/lib/utils/common-functions";
 
+const container = "mx-auto w-full max-w-8rem md:px-12 xl:px-28";
+
 const navBtn =
   "flex h-14 w-14 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition-all duration-300 hover:border-transparent hover:bg-[#ff0000] hover:text-white hover:shadow-[0_10px_30px_rgba(255,0,0,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F66FF] active:scale-95";
 
@@ -30,9 +32,9 @@ export default function Clients() {
   return (
     <section
       aria-labelledby="clients-heading"
-      className="w-full overflow-hidden bg-white px-6 py-14 md:px-12 md:py-14 xl:px-20"
+      className="w-full overflow-hidden bg-white px-6 py-14 md:px-12 md:py-14 xl:px-10"
     >
-      <div className="w-full">
+      <div className={container}>
         {/* Heading + controls */}
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <header className="w-full max-w-4xl">

@@ -8,6 +8,7 @@ import Clients from "@/components/home-components/Clients";
 import WhyUs from "@/components/home-components/WhyUs";
 import Services from "@/components/services-components/services";
 import { pageSEO } from "@/lib/constants/helper-constants";
+import SelectedWork from "@/components/home-components/SelectedWork";
 
 export const metadata = pageSEO["/"];
 
@@ -16,13 +17,13 @@ export default function Home() {
     <section className="relative">
       <Header />
       <Services />
-      {/* <SelectedWork /> */}
       <WhyUs />
-      <HowWeWork />
       {/* <Industries /> */}
-      <PartnerSpotlight />
       <Clients />
-      <FinalCTA />
+      <PartnerSpotlight />
+      <SelectedWork />
+      <HowWeWork />
+      {/* <FinalCTA /> */}
       <Footer />
     </section>
   );

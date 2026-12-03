@@ -45,3 +45,10 @@ export type Testimonial = {
   photo?: string;
   logo?: string;
 };
+
+
+// Extra visuals defined in this file (no need to touch ServiceVisuals).
+export type LocalVisualKey = "robotics";
+export type AnyVisualKey = VisualKey | LocalVisualKey;
+
+export type VisualProps = { dark?: boolean };

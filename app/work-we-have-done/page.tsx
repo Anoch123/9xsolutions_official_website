@@ -8,10 +8,12 @@ import {
 import Footer from "@/components/footer";
 import { Project } from "@/lib/types/helper.type";
 import { PRINCIPLES, PROJECTS } from "@/lib/constants/helper-constants";
-import { Arrow, ArrowUpRight, Check, DetailRow } from "@/components/ui/icons";
+import { Arrow, ArrowUpRight, Check, DetailRow, Eyebrow } from "@/components/ui/icons";
 import { pageSEO } from "@/lib/constants/helper-constants";
 
 export const metadata = pageSEO["/work-we-have-done"];
+
+const container = "mx-auto w-full max-w-8rem md:px-12 xl:px-28";
 
 const host = (url: string) => new URL(url).host.replace(/^www\./, "");
 
@@ -91,7 +93,7 @@ export default function WorkWeHaveDone() {
   return (
     <>
       {/* ============================ HERO ============================ */}
-      <header className="relative flex min-h-[80dvh] w-full flex-col justify-end overflow-hidden bg-[#0B1020]">
+      <header className="relative flex min-h-[60dvh] w-full flex-col justify-end overflow-hidden bg-[#0B1020]">
         <Navbar />
 
         <div className="absolute inset-0" aria-hidden="true">
@@ -113,53 +115,49 @@ export default function WorkWeHaveDone() {
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0B1020] to-transparent" />
         </div>
 
-        <div className="relative z-10 w-full px-6 pb-14 pt-40 md:px-12 md:pb-20 md:pt-36 xl:px-20">
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[13px] font-medium text-slate-300 backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#ff0000]" />
-            Our work
-          </span>
+        <div className="relative z-10 w-full px-5 pb-14 pt-40 sm:px-8 md:pb-20 md:pt-36 lg:px-12">
+          <div className={container}>
+            <Eyebrow dark>Our Work</Eyebrow>
 
-          <h1 className="mt-8 w-full text-[clamp(2.6rem,7.6vw,8.5rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white">
-            Some of our
-            <br />
-            <span className="bg-gradient-to-r from-[#8FA0FF] via-white to-[#ff6b6b] bg-clip-text text-transparent">
-              previous work.
-            </span>
-          </h1>
+            <h1 className="mt-8 w-full text-[clamp(2rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white">
+              Some of our
+              <br />
+              <span className="bg-gradient-to-r from-[#8FA0FF] via-white to-[#ff6b6b] bg-clip-text text-transparent">
+                previous work.
+              </span>
+            </h1>
 
-          <div className="mt-10 grid w-full items-end gap-8 md:mt-14 md:grid-cols-[1fr_auto] md:gap-16">
-            <p className="max-w-2xl text-[17px] leading-relaxed text-slate-300 md:text-[20px]">
-              Live products we&apos;ve built for real businesses and communities,
-              from online stores to point-of-sale systems. Open any of them and
-              see the work for yourself.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#projects"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#ff0000] px-8 py-4 text-[15px] font-semibold text-white shadow-[0_10px_30px_rgba(255,0,0,0.35)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_10px_40px_rgba(255,0,0,0.55)]"
-              >
-                See the projects
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:rotate-45">
-                  <ArrowUpRight className="scale-125" />
-                </span>
-              </a>
-              <Link
-                href="/talk-to-us"
-                className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-8 py-4 text-[15px] font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
-              >
-                Start your project
-              </Link>
+            <div className="mt-6 grid w-full items-end gap-6 md:mt-8 md:grid-cols-[1fr_auto] md:gap-12">
+              <p className="max-w-xl text-[15px] leading-relaxed text-slate-300 md:text-[17px]">
+                Live products we&apos;ve built for real businesses and communities,
+                from online stores to point-of-sale systems. Open any of them and
+                see the work for yourself.
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  href="/projects"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#ff0000] py-1.5 pl-6 pr-1.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_8px_40px_rgba(255,0,0,0.6)]"
+                >
+                  See the projects
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:rotate-45">
+                    <ArrowUpRight />
+                  </span>
+                </Link>
+                <a
+                  href="#talk-to-us"
+                  className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-[14px] font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
+                >
+                  Start your project
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </header>
 
       {/* ======================== FEATURED CASE ======================== */}
-      <section
-        id="projects"
-        className="scroll-mt-24 bg-white px-5 py-20 sm:px-8 sm:py-28 lg:px-12"
-      >
-        <div className="mx-auto max-w-7xl">
+      <section className="bg-[#F6F7F9] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+        <div className={container}>
           <div className="grid gap-10 border-b border-[#E3E5EA] pb-12 lg:grid-cols-12 lg:items-end lg:gap-16 lg:pb-16">
             <div className="lg:col-span-7">
               <div className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.2em] text-slate-500">
@@ -326,8 +324,8 @@ export default function WorkWeHaveDone() {
       </section>
 
       {/* ========================= PRINCIPLES ========================= */}
-      <section className="bg-[#F6F7F9] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-        <div className="mx-auto max-w-7xl">
+      <section className="bg-[#F6F7F9] px-5 py-10 sm:px-8 sm:py-10 lg:px-12">
+        <div className={container}>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <div className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.2em] text-slate-500">
@@ -361,49 +359,6 @@ export default function WorkWeHaveDone() {
           </div>
         </div>
       </section>
-
-      {/* ============================= CTA ============================ */}
-      {/* <section className="bg-[#F6F7F9] px-3 pb-3 md:px-5 md:pb-5">
-        <div className="relative w-full overflow-hidden rounded-[32px] bg-[#0B1020] px-6 py-16 text-white md:rounded-[48px] md:px-12 md:py-24 xl:px-20">
-          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_0%_0%,rgba(255,0,0,0.16),transparent_65%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_100%_100%,rgba(79,102,255,0.22),transparent_65%)]" />
-            <div
-              className="absolute inset-0 opacity-[0.05]"
-              style={{
-                backgroundImage: "radial-gradient(#fff 1px, transparent 1px)",
-                backgroundSize: "28px 28px",
-              }}
-            />
-          </div>
-
-          <div className="relative grid w-full items-end gap-10 md:grid-cols-[1fr_auto] md:gap-16">
-            <div>
-              <h2 className="text-[clamp(2.4rem,5.6vw,6rem)] font-semibold leading-[1] tracking-[-0.04em]">
-                Have a project
-                <br />
-                <span className="bg-gradient-to-r from-[#8FA0FF] via-white to-[#ff6b6b] bg-clip-text text-transparent">
-                  in mind?
-                </span>
-              </h2>
-              <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-slate-300">
-                Tell us the problem you&apos;re trying to solve. We&apos;ll show
-                you how we&apos;d approach it.
-              </p>
-            </div>
-
-            <Link
-              href="/talk-to-us"
-              className="group inline-flex items-center gap-4 self-start rounded-full bg-[#ff0000] py-2 pl-8 pr-2 text-[16px] font-semibold text-white shadow-[0_10px_40px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_10px_50px_rgba(255,0,0,0.6)] md:self-end"
-            >
-              Book a Consultation
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:translate-x-0.5">
-                <Arrow />
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section> */}
       <Footer />
     </>
   );

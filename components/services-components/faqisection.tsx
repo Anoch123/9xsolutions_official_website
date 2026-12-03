@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { FAQS } from "@/lib/constants/helper-constants";
 
+const container = "mx-auto w-full max-w-8rem md:px-12 xl:px-28";
+
 export default function FaqSection() {
   return (
     <section
       aria-labelledby="faq-heading"
-      className="w-full overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 md:px-10 lg:px-14 lg:py-24 xl:px-20 2xl:px-24"
+      className="w-full overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 md:px-10 lg:px-14 lg:py-24 xl:px-10 2xl:px-14"
     >
-      <div className="grid w-full gap-10 lg:grid-cols-12 lg:gap-16">
+      <div className={container}>
         {/* Heading */}
         <header className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
@@ -27,7 +29,7 @@ export default function FaqSection() {
               reply with specifics for your project.
             </p>
 
-            <Link
+            {/* <Link
               href="/talk-to-us"
               className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
             >
@@ -48,12 +50,12 @@ export default function FaqSection() {
                   strokeLinejoin="round"
                 />
               </svg>
-            </Link>
+            </Link> */}
           </div>
         </header>
 
         {/* Accordion */}
-        <div className="min-w-0 lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8 py-10 lg:py-10">
           <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white">
             {FAQS.map((f) => (
               <details key={f.q} className="group bg-white open:bg-slate-50">

@@ -1,23 +1,48 @@
 import Link from "next/link";
+import type { ComponentType } from "react";
 import {
   VISUALS,
   type VisualKey,
 } from "@/components/services-components/ServiceVisuals";
+import { AnyVisualKey, LocalVisualKey, VisualProps } from "@/lib/types/helper.type";
+import { RoboticsVisual } from "../ui/icons";
 
-// PLACEHOLDERS — swap in your real projects (title, result line, tags, visual).
-const PROJECTS: {
+const container = "mx-auto w-full max-w-8rem md:px-12 xl:px-28";
+
+type Project = {
   title: string;
   category: string;
   result: string;
   tags: string[];
-  visual: VisualKey;
-}[] = [
+  visual: AnyVisualKey;
+  theme?: "light" | "dark";
+};
+
+const LOCAL_VISUALS: Record<LocalVisualKey, ComponentType<VisualProps>> = {
+  robotics: RoboticsVisual,
+};
+
+function resolveVisual(key: AnyVisualKey): ComponentType<VisualProps> {
+  if (key in LOCAL_VISUALS) return LOCAL_VISUALS[key as LocalVisualKey];
+  const registry = VISUALS as unknown as Record<
+    string,
+    ComponentType<VisualProps> | undefined
+  >;
+  // Fallback chain: requested -> "ai" -> local robotics (never crashes)
+  return registry[key] ?? registry["ai"] ?? RoboticsVisual;
+}
+
+/* ------------------------------------------------------------------ */
+/* Data — swap in your real projects                                    */
+/* ------------------------------------------------------------------ */
+const PROJECTS: Project[] = [
   {
     title: "Retail analytics platform",
     category: "Web app · Data",
     result: "One live view of sales, stock, and customers across every store.",
     tags: ["Next.js", "PostgreSQL", "Dashboards"],
     visual: "chart",
+    theme: "light",
   },
   {
     title: "Booking & payments app",
@@ -25,6 +50,7 @@ const PROJECTS: {
     result: "A booking flow that cut the steps from search to confirmation.",
     tags: ["React Native", "Payments", "UX"],
     visual: "mobile",
+    theme: "dark",
   },
   {
     title: "Operations automation suite",
@@ -32,6 +58,7 @@ const PROJECTS: {
     result: "Manual hand-offs replaced by workflows that run on their own.",
     tags: ["Workflows", "Integrations", "AWS"],
     visual: "flow",
+    theme: "dark",
   },
   {
     title: "AI support assistant",
@@ -39,16 +66,31 @@ const PROJECTS: {
     result: "Instant answers from company documents, with a human fallback.",
     tags: ["LLM", "Search", "Chat"],
     visual: "ai",
+    theme: "light",
+  },
+  {
+    title: "Robotics & IoT solutions",
+    category: "Robotics · IoT · Embedded Systems",
+    result:
+      "Connected devices and intelligent robotic systems that automate real-world tasks, monitor environments, and enable smarter operations.",
+    tags: ["Robotics", "IoT", "Embedded Systems", "Automation"],
+    visual: "robotics",
+    theme: "dark",
   },
 ];
 
+/* ------------------------------------------------------------------ */
+/* Section                                                              */
+/* ------------------------------------------------------------------ */
 export default function SelectedWork() {
+  const isOdd = PROJECTS.length % 2 === 1;
+
   return (
     <section
       id="work"
       className="scroll-mt-24 bg-white px-5 py-20 sm:px-8 sm:py-28 lg:px-12"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className={container}>
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600">
             <span className="h-1.5 w-1.5 rounded-full bg-[#ff0000]" />
@@ -64,18 +106,25 @@ export default function SelectedWork() {
 
         <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-20">
           {PROJECTS.map((p, i) => {
-            const Visual = VISUALS[p.visual];
-            const dark = i === 1 || i === 2;
+            const Visual = resolveVisual(p.visual);
+            const dark = p.theme === "dark";
+            const isMobileVisual = p.visual === "mobile";
+            const isWide = isOdd && i === PROJECTS.length - 1;
 
             return (
               <article
                 key={p.title}
-                className="group flex flex-col overflow-hidden rounded-[32px] border border-[#E3E5EA] bg-[#F6F7F9] p-3 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_70px_-30px_rgba(18,20,26,0.3)]"
+                className={`group flex flex-col overflow-hidden rounded-[32px] border border-[#E3E5EA] bg-[#F6F7F9] p-3 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_70px_-30px_rgba(18,20,26,0.3)] ${
+                  isWide ? "md:col-span-2 lg:flex-row" : ""
+                }`}
               >
+                {/* Visual */}
                 <div
-                  className={`relative flex min-h-[300px] items-center justify-center overflow-hidden rounded-[24px] ${
-                    p.visual === "mobile" ? "items-start" : ""
-                  } ${dark ? "bg-[#0F1222]" : "bg-white"}`}
+                  className={`relative flex min-h-[300px] justify-center overflow-hidden rounded-[24px] ${
+                    isMobileVisual ? "items-start" : "items-center"
+                  } ${dark ? "bg-[#0F1222]" : "bg-white"} ${
+                    isWide ? "lg:w-1/2" : ""
+                  }`}
                 >
                   {dark && (
                     <div
@@ -93,12 +142,21 @@ export default function SelectedWork() {
                       backgroundSize: "18px 18px",
                     }}
                   />
-                  <div className="relative flex h-full w-full items-center justify-center py-10">
+                  <div
+                    className={`relative flex h-full w-full justify-center px-4 py-10 ${
+                      isMobileVisual ? "items-start" : "items-center"
+                    }`}
+                  >
                     <Visual dark={dark} />
                   </div>
                 </div>
 
-                <div className="flex items-start justify-between gap-4 p-6 sm:p-7">
+                {/* Content */}
+                <div
+                  className={`flex items-start justify-between gap-4 p-6 sm:p-7 ${
+                    isWide ? "lg:w-1/2 lg:items-center lg:p-10" : ""
+                  }`}
+                >
                   <div>
                     <span className="text-[12px] font-medium uppercase tracking-[0.18em] text-[#ff0000]">
                       {p.category}
@@ -120,17 +178,6 @@ export default function SelectedWork() {
                       ))}
                     </div>
                   </div>
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition-all duration-300 group-hover:rotate-45 group-hover:border-[#ff0000] group-hover:bg-[#ff0000] group-hover:text-white">
-                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                      <path
-                        d="M5 11L11 5M6 5h5v5"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
                 </div>
               </article>
             );

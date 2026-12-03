@@ -1,6 +1,8 @@
 import { ArrowUpRight } from "@/components/ui/icons";
 import Link from "next/link";
 
+const container = "mx-auto w-full max-w-8rem md:px-12 xl:px-28";
+
 type Partner = {
   name: string;
   kind: string;
@@ -77,19 +79,19 @@ function Glow() {
 function Logo({ p }: { p: Partner }) {
   if (!p.logo) {
     return (
-      <span className="bg-gradient-to-r from-[#8FA0FF] via-white to-[#ff6b6b] bg-clip-text text-center text-[clamp(1.8rem,3vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-transparent">
+      <span className="block max-w-full break-words bg-gradient-to-r from-[#8FA0FF] via-white to-[#ff6b6b] bg-clip-text text-center text-3xl font-semibold leading-tight tracking-tight text-transparent">
         {p.name}
       </span>
     );
   }
 
-  // eslint-disable-next-line @next/next/no-img-element
   const img = (
+    // eslint-disable-next-line @next/next/no-img-element
     <img
       src={p.logo}
       alt={p.name}
       loading="lazy"
-      className="max-h-14 w-auto max-w-[220px] object-contain"
+      className="max-h-14 w-auto max-w-[200px] object-contain sm:max-w-[220px]"
     />
   );
 
@@ -102,6 +104,15 @@ function Logo({ p }: { p: Partner }) {
   );
 }
 
+/*
+ * Font sizes are fixed per breakpoint (no vw-based clamp) so text fits its box:
+ *  - Heading stacks above the intro paragraph until xl, so the 48px title has
+ *    room on one line at desktop and wraps cleanly (balanced) on phones.
+ *  - The "kind" pill is sentence case, not wide-tracked uppercase, and is capped
+ *    to the panel width, so it can't overflow on a 320-375px phone.
+ *  - Service chips use 14px until xl: at laptop width each chip is only ~160px
+ *    of text space.
+ */
 export default function PartnerSpotlight() {
   if (partners.length === 0) return null;
   const plural = partners.length > 1;
@@ -111,12 +122,12 @@ export default function PartnerSpotlight() {
       aria-labelledby="our-partners-heading"
       className="w-full bg-white p-3 md:p-5"
     >
-      <div className="relative w-full overflow-hidden rounded-[32px] bg-[#0B1020] px-6 py-16 text-white md:rounded-[48px] md:px-12 md:py-24 xl:px-20">
+      <div className="relative w-full overflow-hidden rounded-[32px] bg-[#0B1020] px-6 py-14 text-white md:rounded-[48px] md:px-10 md:py-20 xl:px-10">
         <Glow />
 
-        <div className="relative">
+        <div className={container}>
           {/* Heading */}
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between xl:gap-12">
             <div>
               <span className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 py-1.5 pl-3 pr-4 text-[13px] font-medium text-slate-300">
                 <span className="relative flex h-2 w-2">
@@ -128,7 +139,7 @@ export default function PartnerSpotlight() {
 
               <h2
                 id="our-partners-heading"
-                className="mt-7 max-w-5xl text-[clamp(2.2rem,4.8vw,4.8rem)] font-semibold leading-[1] tracking-[-0.04em]"
+                className="mt-6 text-3xl font-semibold leading-[1.1] tracking-tight [text-wrap:balance] sm:text-4xl lg:text-5xl"
               >
                 We build it.
                 <br />
@@ -138,19 +149,19 @@ export default function PartnerSpotlight() {
               </h2>
             </div>
 
-            <p className="max-w-sm text-[17px] leading-relaxed text-slate-300">
+            <p className="max-w-md text-base leading-relaxed text-slate-300 xl:max-w-sm xl:text-[17px]">
               We team up with specialists we trust, so our clients get more
               than software: they get a path to customers.
             </p>
           </div>
 
           {/* Partner cards: one per partner, stacked */}
-          <ul role="list" className="mt-14 flex flex-col gap-4">
+          <ul role="list" className="mt-10 flex flex-col gap-4 md:mt-14">
             {partners.map((p, i) => (
               <li key={p.name}>
-                <article className="group grid overflow-hidden rounded-[32px] border border-white/10 bg-white/5 transition-colors duration-300 hover:border-white/20 lg:grid-cols-12 lg:rounded-[40px]">
+                <article className="group grid overflow-hidden rounded-[28px] border border-white/10 bg-white/5 transition-colors duration-300 hover:border-white/20 lg:grid-cols-12 lg:rounded-[40px]">
                   {/* Brand panel */}
-                  <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden bg-[#141B33] p-10 lg:col-span-5 lg:min-h-[420px]">
+                  <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden bg-[#141B33] px-6 py-16 lg:col-span-5 lg:min-h-[420px] lg:px-10">
                     <div
                       className="pointer-events-none absolute inset-0"
                       aria-hidden="true"
@@ -169,31 +180,31 @@ export default function PartnerSpotlight() {
 
                     <span
                       aria-hidden="true"
-                      className="absolute left-7 top-6 select-none bg-gradient-to-b from-white/50 to-white/0 bg-clip-text text-[clamp(3rem,5vw,4.5rem)] font-semibold leading-[0.85] tracking-[-0.06em] text-transparent"
+                      className="absolute left-5 top-4 select-none bg-gradient-to-b from-white/50 to-white/0 bg-clip-text text-5xl font-semibold leading-[0.85] tracking-tighter text-transparent lg:left-7 lg:top-6 lg:text-6xl"
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
 
-                    <div className="relative transition-transform duration-500 group-hover:scale-105">
+                    <div className="relative max-w-full transition-transform duration-500 group-hover:scale-105">
                       <Logo p={p} />
                     </div>
 
-                    <span className="absolute bottom-6 left-7 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[12px] font-medium uppercase tracking-[0.18em] text-slate-300 backdrop-blur">
+                    <span className="absolute bottom-5 left-5 max-w-[calc(100%-2.5rem)] rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[13px] font-medium text-slate-300 backdrop-blur lg:bottom-6 lg:left-7 lg:max-w-[calc(100%-3.5rem)]">
                       {p.kind}
                     </span>
                   </div>
 
                   {/* Details */}
-                  <div className="flex flex-col p-8 md:p-12 lg:col-span-7">
-                    <h3 className="text-[clamp(2rem,3.4vw,3.2rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+                  <div className="flex flex-col p-6 sm:p-8 lg:col-span-7 lg:p-10 xl:p-12">
+                    <h3 className="text-3xl font-semibold leading-tight tracking-tight lg:text-4xl">
                       {p.name}
                     </h3>
 
-                    <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-slate-300">
+                    <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 xl:text-[17px]">
                       {p.blurb}
                     </p>
 
-                    <p className="mt-9 text-[12px] font-medium uppercase tracking-[0.2em] text-slate-500">
+                    <p className="mt-8 text-[12px] font-medium uppercase tracking-[0.18em] text-slate-500">
                       What they do
                     </p>
                     <ul
@@ -204,7 +215,7 @@ export default function PartnerSpotlight() {
                       {p.services.map((s) => (
                         <li
                           key={s}
-                          className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-[15px] font-medium text-slate-200 transition-colors duration-300 hover:bg-white/10"
+                          className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-slate-200 transition-colors duration-300 hover:bg-white/10 xl:text-[15px]"
                         >
                           <span
                             className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff0000]"
@@ -215,15 +226,16 @@ export default function PartnerSpotlight() {
                       ))}
                     </ul>
 
-                    <div className="mt-auto pt-10">
+                    <div className="mt-auto pt-8 lg:pt-10">
                       <a
                         href={p.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group/btn inline-flex items-center gap-4 rounded-full bg-white/10 py-1.5 pl-6 pr-1.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/15"
+                        className="group/btn inline-flex max-w-full items-center gap-4 rounded-full bg-white/10 py-1.5 pl-6 pr-1.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/15"
                       >
-                        {hostOf(p.website)}
-                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-all duration-300 group-hover/btn:rotate-45 group-hover/btn:bg-[#ff0000]">
+                        <span className="truncate">{hostOf(p.website)}</span>
+                        <span className="sr-only">(opens in a new tab)</span>
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 transition-all duration-300 group-hover/btn:rotate-45 group-hover/btn:bg-[#ff0000]">
                           <ArrowUpRight />
                         </span>
                       </a>
@@ -239,12 +251,12 @@ export default function PartnerSpotlight() {
             {together.map((t, i) => (
               <li
                 key={t.title}
-                className="group rounded-3xl border border-white/10 bg-white/5 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.08]"
+                className="group rounded-3xl border border-white/10 bg-white/5 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.08] lg:p-7"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-[13px] font-semibold text-[#8FA0FF] transition-colors duration-300 group-hover:bg-[#ff0000] group-hover:text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[13px] font-semibold text-[#8FA0FF] transition-colors duration-300 group-hover:bg-[#ff0000] group-hover:text-white">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-6 text-[20px] font-semibold tracking-[-0.02em] text-white">
+                <h3 className="mt-5 text-xl font-semibold tracking-tight text-white">
                   {t.title}
                 </h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-slate-400">
@@ -262,10 +274,10 @@ export default function PartnerSpotlight() {
             </p>
             <Link
               href="/talk-to-us"
-              className="group inline-flex w-fit items-center gap-4 rounded-full bg-[#ff0000] py-2 pl-8 pr-2 text-[16px] font-semibold text-white shadow-[0_10px_40px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_10px_50px_rgba(255,0,0,0.6)]"
+              className="group inline-flex w-fit shrink-0 items-center gap-4 rounded-full bg-[#ff0000] py-2 pl-7 pr-2 text-[15px] font-semibold text-white shadow-[0_10px_40px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_10px_50px_rgba(255,0,0,0.6)] sm:text-base"
             >
               Become a partner
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:rotate-45">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:rotate-45">
                 <ArrowUpRight className="scale-125" />
               </span>
             </Link>

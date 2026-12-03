@@ -1,9 +1,11 @@
 import { How_We_Work_STEPS } from "@/lib/constants/helper-constants";
 
+const container = "mx-auto w-full max-w-8rem md:px-12 xl:px-28";
+
 export default function HowWeWork() {
   return (
     <section className="bg-white px-5 py-14 sm:px-8 sm:py-14 lg:px-12">
-      <div className="mx-auto max-w-7xl">
+      <div className={container}>
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600">
             <span className="h-1.5 w-1.5 rounded-full bg-[#ff0000]" />

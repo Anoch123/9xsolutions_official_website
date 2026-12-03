@@ -19,11 +19,14 @@ const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
+// Same shared content width as the rest of the site.
+const container = "mx-auto w-full max-w-8rem md:px-12 xl:px-28";
+
 export default function ServicesPage() {
   return (
     <>
       {/* ============================ HERO ============================ */}
-      <header className="relative flex min-h-[88dvh] w-full flex-col justify-end overflow-hidden bg-[#0B1020]">
+      <header className="relative flex min-h-[60dvh] w-full flex-col justify-end overflow-hidden bg-[#0B1020]">
         <Navbar />
 
         <div className="absolute inset-0" aria-hidden="true">
@@ -45,62 +48,48 @@ export default function ServicesPage() {
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0B1020] to-transparent" />
         </div>
 
-        <div className="relative z-10 w-full px-6 pb-14 pt-40 md:px-12 md:pb-20 md:pt-36 xl:px-20">
-          <Eyebrow dark>Our services</Eyebrow>
+        <div className="relative z-10 w-full px-5 pb-14 pt-40 sm:px-8 md:pb-20 md:pt-36 lg:px-12">
+          <div className={container}>
+            <Eyebrow dark>Our services</Eyebrow>
 
-          <h1 className="mt-8 w-full text-[clamp(2.6rem,7.6vw,8.5rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white">
-            Services built around
-            <br />
-            <span className="bg-gradient-to-r from-[#8FA0FF] via-white to-[#ff6b6b] bg-clip-text text-transparent">
-              how your business grows.
-            </span>
-          </h1>
+            <h1 className="mt-8 w-full text-[clamp(2rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white">
+              Services built around
+              <br />
+              <span className="bg-gradient-to-r from-[#8FA0FF] via-white to-[#ff6b6b] bg-clip-text text-transparent">
+                how your business grows.
+              </span>
+            </h1>
 
-          <div className="mt-10 grid w-full items-end gap-8 md:mt-14 md:grid-cols-[1fr_auto] md:gap-16">
-            <p className="max-w-2xl text-[17px] leading-relaxed text-slate-300 md:text-[20px]">
-              From first prototype to production at scale, one team covers the
-              software, cloud, automation, and AI your business needs.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/talk-to-us"
-                className="group inline-flex items-center gap-4 rounded-full bg-[#ff0000] py-2 pl-8 pr-2 text-[16px] font-semibold text-white shadow-[0_10px_40px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_10px_50px_rgba(255,0,0,0.6)]"
-              >
-                Book a Consultation
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:rotate-45">
-                  <ArrowUpRight className="scale-125" />
-                </span>
-              </Link>
-              <a
-                href="#all-services"
-                className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-8 py-4 text-[15px] font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
-              >
-                Explore services
-              </a>
+            <div className="mt-6 grid w-full items-end gap-6 md:mt-8 md:grid-cols-[1fr_auto] md:gap-12">
+              <p className="max-w-xl text-[15px] leading-relaxed text-slate-300 md:text-[17px]">
+                From first prototype to production at scale, one team covers the
+                software, cloud, automation, and AI your business needs.
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  href="/talk-to-us"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#ff0000] py-1.5 pl-6 pr-1.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_8px_40px_rgba(255,0,0,0.6)]"
+                >
+                  Book a Consultation
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:rotate-45">
+                    <ArrowUpRight />
+                  </span>
+                </Link>
+                <a
+                  href="#all-services"
+                  className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-[14px] font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
+                >
+                  Explore services
+                </a>
+              </div>
             </div>
-          </div>
-
-          {/* Jump chips */}
-          <div className="mt-12 flex w-full flex-wrap gap-2.5 border-t border-white/10 pt-8">
-            {SERVICES.map((s, i) => (
-              <a
-                key={s.label}
-                href={`#${slug(s.label)}`}
-                className="group inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 py-2 pl-3 pr-4 text-[14px] font-medium text-slate-200 transition-colors hover:border-[#ff0000]/60 hover:bg-white/10 hover:text-white"
-              >
-                <span className="font-mono text-[11px] text-[#ff6b6b]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {s.label}
-              </a>
-            ))}
           </div>
         </div>
       </header>
 
       {/* ========================== OUTCOMES ========================== */}
       <section className="bg-[#F6F7F9] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-        <div className="mx-auto max-w-7xl">
+        <div className={container}>
           <SectionHead
             eyebrow="Business impact"
             title="What our services do for"
@@ -145,7 +134,7 @@ export default function ServicesPage() {
 
       {/* ========================= AUDIENCES ========================= */}
       <section className="bg-[#F6F7F9] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-        <div className="mx-auto max-w-7xl">
+        <div className={container}>
           <SectionHead
             eyebrow="Who we help"
             title="The right fit at every"
@@ -211,7 +200,7 @@ export default function ServicesPage() {
 
       {/* =========================== PROCESS ========================== */}
       <section className="bg-white px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-        <div className="mx-auto max-w-7xl">
+        <div className={container}>
           <SectionHead
             eyebrow="How we work"
             title="A clear path from first call to"
