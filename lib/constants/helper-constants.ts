@@ -534,8 +534,8 @@ export const NAV_LINKS: NavLink[] = [
   },
 
   {
-    label: "Careers",
-    href: "company/careers",
+    label: "Social Media Marketing",
+    href: "social-media-marketing",
   },
 
   {
@@ -1997,5 +1997,108 @@ export const cookie_policy_sections: LegalSection[] = [
     body: [
       "Choose “Accept all” to allow essential storage and optional analytics, or “Essential only” to keep optional analytics disabled. You can reopen Cookie settings from the footer at any time. You can also clear this site’s cookies through your browser settings; doing so removes your saved preference.",
     ],
+  },
+];
+
+
+
+// social media
+
+export const SOCIALMEDIASERVICES = [
+  {
+    title: "Content creation",
+    text: "Posts, reels, stories and short videos that look like your brand and give people a reason to stop scrolling.",
+    points: ["Monthly content calendar", "Graphics and short-form video", "Captions and hashtags"],
+  },
+  {
+    title: "Page management",
+    text: "We run your pages day to day so they stay active, consistent and professional.",
+    points: ["Scheduled posting", "Comment and message replies", "Profile and page setup"],
+  },
+  {
+    title: "Paid advertising",
+    text: "Targeted ads that put your business in front of the people most likely to buy.",
+    points: ["Facebook and Instagram ads", "Audience targeting", "Budget tracking and optimisation"],
+  },
+  {
+    title: "Brand and growth strategy",
+    text: "A clear plan for who you want to reach, what you say to them, and how you turn attention into customers.",
+    points: ["Audience and competitor review", "Brand voice and look", "Campaign planning"],
+  },
+  {
+    title: "Community and engagement",
+    text: "Real conversations with real customers, so followers become enquiries and repeat buyers.",
+    points: ["Reply handling", "Customer enquiry follow-up", "Giveaways and promotions"],
+  },
+  {
+    title: "Reporting and insights",
+    text: "Simple reports that show what worked, what didn't, and what we're changing next.",
+    points: ["Monthly performance report", "Reach, engagement and enquiries", "Clear next steps"],
+  },
+];
+
+export const SOCIALMEDIAPLATFORMS = [
+  "Facebook",
+  "Instagram",
+  "TikTok",
+  "YouTube",
+  "LinkedIn",
+  "WhatsApp Business",
+];
+
+export const SOCIALMEDIAAUDIENCES = [
+  "Shops and online stores",
+  "Restaurants and cafes",
+  "Tour and travel businesses",
+  "Clinics and wellness services",
+  "Schools and training centres",
+  "Farms and agri businesses",
+  "Churches and community groups",
+  "Local service providers",
+];
+
+export const SOCIALMEDIASTEPS = [
+  {
+    title: "Understand your business",
+    text: "We learn what you sell, who buys it and where your customers spend time online.",
+  },
+  {
+    title: "Build the plan",
+    text: "A content and ad plan with clear goals, matched to your budget and your audience.",
+  },
+  {
+    title: "Create and publish",
+    text: "We design, write and schedule your content, and launch your campaigns.",
+  },
+  {
+    title: "Engage and respond",
+    text: "We keep conversations going so messages and comments turn into real enquiries.",
+  },
+  {
+    title: "Measure and improve",
+    text: "Monthly reports show what's working, and we adjust the plan based on the results.",
+  },
+];
+
+export const SOCIALMEDIAFAQS = [
+  {
+    q: "Which platforms do you work on?",
+    a: "Mainly Facebook, Instagram and TikTok, plus YouTube, LinkedIn and WhatsApp Business where they suit your business. We'll recommend where to focus based on your customers.",
+  },
+  {
+    q: "Will you guarantee a number of followers or sales?",
+    a: "No. Nobody can honestly promise that. We focus on real engagement, quality content and well-targeted ads, and we report clearly on the results so you can see the progress.",
+  },
+  {
+    q: "Do I pay for ads separately?",
+    a: "Yes. Ad spend goes directly to the platform and is separate from our service fee. We help you set a sensible budget and track how it performs.",
+  },
+  {
+    q: "Do I need to provide the content?",
+    a: "Not necessarily. We can create content for you, and we'll ask for product photos, offers and updates so it stays accurate and true to your business.",
+  },
+  {
+    q: "Can I keep control of my accounts?",
+    a: "Yes. Your pages stay in your name, and you can see everything we publish.",
   },
 ];
