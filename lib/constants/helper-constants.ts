@@ -171,7 +171,9 @@ export const pageSEO: Record<string, PageSEO> = {
         "Professional software development services in Sri Lanka. Custom software, web development, mobile apps, UI/UX design, cloud, DevOps, and AI solutions built around your business.",
       type: "website",
       url: `${common_texts.Company_website}/our-services`,
-      images: [{ ...ogImage, alt: "9X Solutions Software Development Services" }],
+      images: [
+        { ...ogImage, alt: "9X Solutions Software Development Services" },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -235,8 +237,7 @@ export const pageSEO: Record<string, PageSEO> = {
     },
     twitter: {
       card: "summary_large_image",
-      title:
-        "Our Work | Software Development Projects - 9X Solutions",
+      title: "Our Work | Software Development Projects - 9X Solutions",
       description:
         "See our latest software development projects and case studies built for real businesses.",
       images: [ogImage.url],
@@ -289,7 +290,8 @@ export const pageSEO: Record<string, PageSEO> = {
     ],
     canonical: `${common_texts.Company_website}/talk-to-us`,
     openGraph: {
-      title: "Contact Us | Talk to 9X Solutions - Software Development Sri Lanka",
+      title:
+        "Contact Us | Talk to 9X Solutions - Software Development Sri Lanka",
       description:
         "Get in touch with 9X Solutions. Send us a message about your software project, AI solution, or business automation needs.",
       type: "website",
@@ -298,7 +300,8 @@ export const pageSEO: Record<string, PageSEO> = {
     },
     twitter: {
       card: "summary_large_image",
-      title: "Contact Us | Talk to 9X Solutions - Software Development Sri Lanka",
+      title:
+        "Contact Us | Talk to 9X Solutions - Software Development Sri Lanka",
       description:
         "Get in touch with 9X Solutions about your software project or business automation needs.",
       images: [ogImage.url],
@@ -318,7 +321,8 @@ export const pageSEO: Record<string, PageSEO> = {
     ],
     canonical: `${common_texts.Company_website}/company/careers`,
     openGraph: {
-      title: "Careers | Join 9X Solutions - Software Engineering Jobs Sri Lanka",
+      title:
+        "Careers | Join 9X Solutions - Software Engineering Jobs Sri Lanka",
       description:
         "Join the 9X Solutions team. We're hiring full-stack engineers, UI/UX designers, AI/ML engineers, and interns in Sri Lanka.",
       type: "website",
@@ -327,9 +331,9 @@ export const pageSEO: Record<string, PageSEO> = {
     },
     twitter: {
       card: "summary_large_image",
-      title: "Careers | Join 9X Solutions - Software Engineering Jobs Sri Lanka",
-      description:
-        "Join the 9X Solutions team. Real work from day one.",
+      title:
+        "Careers | Join 9X Solutions - Software Engineering Jobs Sri Lanka",
+      description: "Join the 9X Solutions team. Real work from day one.",
       images: [ogImage.url],
     },
   },
@@ -350,8 +354,7 @@ export const pageSEO: Record<string, PageSEO> = {
     twitter: {
       card: "summary_large_image",
       title: "Privacy Policy | 9X Solutions",
-      description:
-        "9X Solutions privacy policy.",
+      description: "9X Solutions privacy policy.",
       images: [ogImage.url],
     },
   },
@@ -359,7 +362,11 @@ export const pageSEO: Record<string, PageSEO> = {
     title: "Terms and Conditions | 9X Solutions",
     description:
       "9X Solutions terms and conditions. The ground rules for using our website and getting in touch with us.",
-    keywords: ["terms and conditions", "9X Solutions", "website terms Sri Lanka"],
+    keywords: [
+      "terms and conditions",
+      "9X Solutions",
+      "website terms Sri Lanka",
+    ],
     canonical: `${common_texts.Company_website}/legal/terms-and-conditions`,
     openGraph: {
       title: "Terms and Conditions | 9X Solutions",
@@ -372,8 +379,7 @@ export const pageSEO: Record<string, PageSEO> = {
     twitter: {
       card: "summary_large_image",
       title: "Terms and Conditions | 9X Solutions",
-      description:
-        "9X Solutions terms and conditions.",
+      description: "9X Solutions terms and conditions.",
       images: [ogImage.url],
     },
   },
@@ -405,8 +411,7 @@ export const pageSEO: Record<string, PageSEO> = {
     },
     twitter: {
       card: "summary_large_image",
-      title:
-        "Technologies We Use | Modern Stack - 9X Solutions",
+      title: "Technologies We Use | Modern Stack - 9X Solutions",
       description:
         "Next.js, React, Node.js, Python, AWS, Google Cloud, Azure, Docker, Kubernetes, and more.",
       images: [ogImage.url],
@@ -493,8 +498,8 @@ export const footerRows: FooterRow[] = [
     links: [
       { label: "About us", href: "/our-story" },
       { label: "Our Works", href: "/work-we-have-done" },
-      {label: "Contact us", href: "/talk-to-us" },
-      {label: "Careers", href: "/company/careers" },
+      { label: "Contact us", href: "/talk-to-us" },
+      { label: "Careers", href: "/company/careers" },
     ],
   },
   {
@@ -1398,6 +1403,7 @@ export const talk_to_us_faqs = [
   },
 ];
 
+// lib/constants/helper-constants.ts
 export const PROJECTS: Project[] = [
   {
     title: "Agape Gear",
@@ -1416,13 +1422,13 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["E-commerce", "Storefront", "Brand site", "Responsive"],
     visual: "design",
-    // Sample preview. Replace with a real screenshot, e.g. "/images/work/agape-gear.jpg"
     image: "/images/agape_gear_project.png",
+    status: "live",
   },
   {
     title: "Praise Prayer Lanka Church",
     category: "Web · Community",
-    url: "https://pplc.vercel.app/",
+    url: "https://lankachurch.org/",
     summary:
       "A church website that helps people find a service, catch up on sermons, and plan a first visit.",
     about:
@@ -1436,6 +1442,28 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["Website", "Sermon archive", "Events", "Video"],
     visual: "code",
+    image: "/images/lanka_church_project.png",
+    status: "live",
+  },
+  {
+    title: "Ruwanpura Feeds",
+    category: "Web · Agri-business",
+    url: "https://ruwanpurafeeds.lk/",
+    summary:
+      "A bilingual website for a Galewela animal-feed producer, built to showcase its silage range and take orders from dairy farmers across Sri Lanka.",
+    about:
+      "Ruwanpura Feeds is a Sri Lankan producer of silage, cattle feed, poultry feed and maize products, supplying dairy farms from its Galewela plant.",
+    built:
+      "A Sinhala and English website with a full product catalogue, a district-by-district delivery map, a technology section, a milk-yield calculator, and one-tap WhatsApp ordering.",
+    highlights: [
+      "Sinhala and English, switchable on every page",
+      "Interactive island-wide delivery map by district",
+      "Milk-yield calculator and direct WhatsApp ordering",
+    ],
+    tags: ["Website", "Bilingual", "Product catalogue", "WhatsApp ordering"],
+    visual: "chart",
+    image: "/images/ruwanpura_feed_project.png",
+    status: "live",
   },
   {
     title: "HelaPoz",
@@ -1454,6 +1482,7 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["POS", "Dashboard", "Analytics", "Secure sign-in"],
     visual: "chart",
+    status: "in-development",
   },
   {
     title: "Lanka Lagoon Tours",
@@ -1472,6 +1501,7 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["Tour booking", "Travel", "Responsive"],
     visual: "mobile",
+    status: "in-development",
   },
 ];
 
@@ -1716,7 +1746,6 @@ export const How_We_Work_STEPS = [
   },
 ];
 
-
 export const privacy_policy_sections: LegalSection[] = [
   {
     id: "who-we-are",
@@ -1904,7 +1933,7 @@ export const terms_and_conditions_sections: LegalSection[] = [
     id: "disclaimer",
     title: "Disclaimers",
     body: [
-      "We work to keep the site accurate and available, but it is provided on an \"as is\" and \"as available\" basis. We do not guarantee that it will always be error-free, secure, or uninterrupted.",
+      'We work to keep the site accurate and available, but it is provided on an "as is" and "as available" basis. We do not guarantee that it will always be error-free, secure, or uninterrupted.',
       "Information on the site, including descriptions of technologies and example stacks, is general in nature and should not be treated as professional advice for your specific situation.",
     ],
   },

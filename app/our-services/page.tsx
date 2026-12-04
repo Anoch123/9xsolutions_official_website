@@ -68,7 +68,7 @@ export default function ServicesPage() {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
                   href="/talk-to-us"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#ff0000] py-1.5 pl-6 pr-1.5 text-[14px] font-semibold text-white shadow-[0_8px_30px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_8px_40px_rgba(255,0,0,0.6)]"
+                  className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#ff0000] py-1.5 px-4 text-[14px] font-semibold text-white shadow-[0_8px_30px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_8px_40px_rgba(255,0,0,0.6)] md:w-auto"
                 >
                   Book a Consultation
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:rotate-45">

@@ -22,6 +22,8 @@ export interface Service {
   includes: string[];
 }
 
+export type ProjectStatus = "live" | "in-development";
+
 export type Project = {
   title: string;
   category: string;
@@ -31,8 +33,9 @@ export type Project = {
   built: string;
   highlights: string[];
   tags: string[];
-  visual: VisualKey;
+  visual: VisualKey;      // keep your existing type for this
   image?: string;
+  status: ProjectStatus;  // new
 };
 
 export type Status = "idle" | "sending" | "success" | "error";
