@@ -46,7 +46,7 @@ export default function Header() {
       {/* Content — constrained to the shared width */}
       <div className="relative z-10 mt-4 w-full px-6 pt-40 md:px-12 md:pt-36">
         <div className={container}>
-          <h1 className="w-full text-[clamp(2.6rem,7vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white">
+          <h1 className="w-full text-[clamp(2.6rem,7vw,6.2rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white">
             Smart software.
             <br />
             Seamless automation.
