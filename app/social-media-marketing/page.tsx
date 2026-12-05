@@ -3,7 +3,13 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/footer";
 import { ArrowUpRight, Check, Eyebrow } from "@/components/ui/icons";
-import { SOCIALMEDIAAUDIENCES, SOCIALMEDIAFAQS, SOCIALMEDIAPLATFORMS, SOCIALMEDIASERVICES, SOCIALMEDIASTEPS } from "@/lib/constants/helper-constants";
+import {
+  SOCIALMEDIAAUDIENCES,
+  SOCIALMEDIAFAQS,
+  SOCIALMEDIAPLATFORMS,
+  SOCIALMEDIASERVICES,
+  SOCIALMEDIASTEPS,
+} from "@/lib/constants/helper-constants";
 
 const COMPANY = "Your Company"; // <- replace with your company name
 
@@ -19,13 +25,13 @@ export default function SocialMediaMarketingPage() {
   return (
     <>
       {/* ============================ HERO ============================ */}
-      <header className="relative flex min-h-[70dvh] w-full flex-col justify-end overflow-hidden bg-[#0B1020]">
+      <header className="relative flex min-h-[60dvh] w-full flex-col justify-end overflow-hidden bg-[#0B1020]">
         <Navbar />
 
         <div className="absolute inset-0" aria-hidden="true">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(79,102,255,0.22),transparent_65%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_90%_35%,rgba(236,72,153,0.16),transparent_70%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_30%_at_0%_80%,rgba(255,0,0,0.12),transparent_70%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(79,102,255,0.2),transparent_65%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_90%_35%,rgba(147,51,234,0.14),transparent_70%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_30%_at_0%_80%,rgba(255,0,0,0.1),transparent_70%)]" />
           <div
             className="absolute inset-0 opacity-[0.06]"
             style={{
@@ -41,11 +47,11 @@ export default function SocialMediaMarketingPage() {
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0B1020] to-transparent" />
         </div>
 
-        <div className="relative z-10 w-full px-5 pb-16 pt-40 sm:px-8 md:pb-24 md:pt-44 lg:px-12">
+        <div className="relative z-10 w-full px-5 pb-14 pt-40 sm:px-8 md:pb-20 md:pt-36 lg:px-12">
           <div className={container}>
             <Eyebrow dark>Social Media Marketing</Eyebrow>
 
-            <h1 className="mt-8 max-w-4xl text-[clamp(2.2rem,5.5vw,5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white">
+            <h1 className="mt-8 w-full text-[clamp(2rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white">
               Get your business
               <br />
               <span className="bg-gradient-to-r from-[#8FA0FF] via-white to-[#ff6b6b] bg-clip-text text-transparent">
@@ -53,32 +59,34 @@ export default function SocialMediaMarketingPage() {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-slate-300 md:text-[18px]">
-              We plan, create and run social media marketing that brings the
-              right people to your business, so your followers turn into
-              customers.
-            </p>
+            <div className="mt-6 grid w-full items-end gap-6 md:mt-8 md:grid-cols-[1fr_auto] md:gap-12">
+              <p className="max-w-xl text-[15px] leading-relaxed text-slate-300 md:text-[17px]">
+                We plan, create and run social media marketing that brings the
+                right people to your business, so your followers turn into
+                customers.
+              </p>
 
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a
-                href="#talk-to-us"
-                className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#ff0000] py-1.5 px-4 text-[14px] font-semibold text-white shadow-[0_8px_30px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_8px_40px_rgba(255,0,0,0.6)] md:w-auto"
-              >
-                Grow my business
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:rotate-45">
-                  <ArrowUpRight />
-                </span>
-              </a>
-              <a
-                href="#services"
-                className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-[15px] font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
-              >
-                What we do
-              </a>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a
+                  href="/talk-to-us"
+                  className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#ff0000] py-1.5 px-4 text-[14px] font-semibold text-white shadow-[0_8px_30px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_8px_40px_rgba(255,0,0,0.6)] md:w-auto"
+                >
+                  Grow my business
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:rotate-45">
+                    <ArrowUpRight />
+                  </span>
+                </a>
+                <a
+                  href="/our-services"
+                  className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-[14px] font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
+                >
+                  What we do
+                </a>
+              </div>
             </div>
 
             {/* Platforms */}
-            <div className="mt-12 flex flex-wrap gap-2.5">
+            <div className="mt-10 flex flex-wrap gap-2.5">
               {SOCIALMEDIAPLATFORMS.map((p) => (
                 <span
                   key={p}
@@ -288,7 +296,7 @@ export default function SocialMediaMarketingPage() {
       </section>
 
       {/* ============================== CTA ============================== */}
-      <section
+      {/* <section
         id="talk-to-us"
         className="scroll-mt-20 bg-[#F6F7F9] px-5 py-20 sm:px-8 sm:py-28 lg:px-12"
       >
@@ -330,7 +338,7 @@ export default function SocialMediaMarketingPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <Footer />
     </>

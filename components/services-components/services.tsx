@@ -19,6 +19,7 @@ const MAX_VISIBLE_ITEMS = 4;
 /* ------------------------------------------------------------------ */
 
 export default function Services() {
+  const services = SERVICES.slice(0, 5);
   return (
     <section
       aria-labelledby="services-heading"
@@ -50,7 +51,7 @@ export default function Services() {
           role="list"
           className="mt-10 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-14 lg:grid-cols-6 lg:gap-5 xl:gap-6"
         >
-          {SERVICES.map((service, index) => {
+          {services.map((service, index) => {
             const featured = index === FEATURED_INDEX;
             const visualKey = pickVisual(service.label, index);
             const Visual = VISUALS[visualKey];
@@ -106,35 +107,7 @@ export default function Services() {
                     </div>
                   </div>
 
-                  {/* What's Included */}
-                  <ul
-                    role="list"
-                    aria-label={`${service.label}: what's included`}
-                    className="mt-6 flex flex-wrap gap-2"
-                  >
-                    {tags.map((item) => (
-                      <li
-                        key={item}
-                        className={`max-w-full rounded-md px-3 py-1.5 text-[12px] font-medium sm:text-[13px] ${
-                          featured
-                            ? "bg-white/10 text-slate-200"
-                            : "bg-slate-100 text-slate-700"
-                        }`}
-                      >
-                        {item}
-                      </li>
-                    ))}
-
-                    {extra > 0 && (
-                      <li
-                        className={`rounded-md px-3 py-1.5 text-[12px] font-medium sm:text-[13px] ${
-                          featured ? "text-slate-400" : "text-slate-500"
-                        }`}
-                      >
-                        +{extra} more
-                      </li>
-                    )}
-                  </ul>
+                  
                 </article>
               </li>
             );

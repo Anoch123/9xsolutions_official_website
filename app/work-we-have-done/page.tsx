@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import {
@@ -353,17 +352,17 @@ export default function WorkWeHaveDone() {
                 project and see the work for yourself.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link
-                  href="/projects"
+                <a
+                  href="#projects"
                   className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#ff0000] py-1.5 px-4 text-[14px] font-semibold text-white shadow-[0_8px_30px_rgba(255,0,0,0.4)] transition-all duration-300 hover:bg-[#e60000] hover:shadow-[0_8px_40px_rgba(255,0,0,0.6)] md:w-auto"
                 >
                   See the projects
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#ff0000] transition-transform duration-300 group-hover:rotate-45">
                     <ArrowUpRight />
                   </span>
-                </Link>
+                </a>
                 <a
-                  href="#talk-to-us"
+                  href="/talk-to-us"
                   className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-[14px] font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
                 >
                   Start your project
@@ -402,47 +401,50 @@ export default function WorkWeHaveDone() {
         </div>
       </header>
 
-      {/* ========================= LIVE PROJECTS ========================= */}
-      <section
-        id="live"
-        className="scroll-mt-20 bg-[#F6F7F9] px-5 py-14 sm:px-8 sm:py-20 lg:px-12"
-      >
-        <div className={container}>
-          <SectionHeading
-            status="live"
-            count={live.length}
-            title="Built, launched, and live today."
-            text="Each project below is a real, running product. Here's what it is and what we built."
-          />
+      {/* ========================= PROJECTS ========================= */}
+      <div id="projects" className="scroll-mt-20">
+        {/* ========================= LIVE PROJECTS ========================= */}
+        <section
+          id="live"
+          className="scroll-mt-20 bg-[#F6F7F9] px-5 py-14 sm:px-8 sm:py-20 lg:px-12"
+        >
+          <div className={container}>
+            <SectionHeading
+              status="live"
+              count={live.length}
+              title="Built, launched, and live today."
+              text="Each project below is a real, running product. Here's what it is and what we built."
+            />
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12">
-            {live.map((p) => (
-              <LiveCard key={p.title} project={p} />
-            ))}
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12">
+              {live.map((p) => (
+                <LiveCard key={p.title} project={p} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ===================== IN-DEVELOPMENT PROJECTS ===================== */}
-      <section
-        id="in-development"
-        className="scroll-mt-20 border-t border-amber-200 bg-gradient-to-b from-amber-50/70 to-white px-5 py-20 sm:px-8 sm:py-28 lg:px-12"
-      >
-        <div className={container}>
-          <SectionHeading
-            status="in-development"
-            count={pending.length}
-            title="Different needs, one standard of work."
-            text="These projects are being built right now. Here's a look at what's coming."
-          />
+        {/* ===================== IN-DEVELOPMENT PROJECTS ===================== */}
+        <section
+          id="in-development"
+          className="scroll-mt-20 border-t border-amber-200 bg-gradient-to-b from-amber-50/70 to-white px-5 py-20 sm:px-8 sm:py-28 lg:px-12"
+        >
+          <div className={container}>
+            <SectionHeading
+              status="in-development"
+              count={pending.length}
+              title="Different needs, one standard of work."
+              text="These projects are being built right now. Here's a look at what's coming."
+            />
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-            {pending.map((p, i) => (
-              <PendingCard key={p.title} project={p} index={i} />
-            ))}
+            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+              {pending.map((p, i) => (
+                <PendingCard key={p.title} project={p} index={i} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* ========================= PRINCIPLES ========================= */}
       <section className="bg-[#F6F7F9] px-5 py-20 sm:px-8 sm:py-24 lg:px-12">

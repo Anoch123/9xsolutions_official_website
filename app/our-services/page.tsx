@@ -1,23 +1,15 @@
 import Link from "next/link";
 import { AUDIENCES, BENEFIT, FAQS, OUTCOMES, PROCESS, SERVICES } from "@/lib/constants/helper-constants";
 import Navbar from "@/components/Navbar";
-import { pickVisual, VISUALS } from "@/components/services-components/ServiceVisuals";
 import SectionHead from "@/components/page-header";
 import { Arrow, ArrowUpRight, Check, Eyebrow } from "@/components/ui/icons";
 import FaqSection from "@/components/services-components/faqisection";
-import CTASection from "@/components/cta-section";
 import AllServices from "@/components/services-components/all-services";
 import Footer from "@/components/footer";
 import { pageSEO } from "@/lib/constants/helper-constants";
 import Industries from "@/components/home-components/Industries";
 
 export const metadata = pageSEO["/our-services"];
-
-const slug = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
 
 // Same shared content width as the rest of the site.
 const container = "mx-auto w-full max-w-8rem md:px-12 xl:px-28";
